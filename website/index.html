@@ -1,244 +1,1250 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BRO — Communication, Reimagined</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRO — Pure, Dark-First Android Messaging</title>
+  <meta name="description" content="BRO is a dark-first Android messaging application built for clarity, privacy, and calm. Real-time sync, smart message grouping, and pure OLED aesthetics.">
+  <meta name="keywords" content="BRO, Android, messaging app, dark theme, flutter, privacy, realtime chat, OLED">
+  <meta name="theme-color" content="#08090D">
+  <link rel="canonical" href="https://bro.omixsystems.store/">
+  <link rel="icon" type="image/png" href="favicon.png">
 
-<meta property="og:title" content="BRO — Communication, Reimagined">
-<meta property="og:description" content="A living communication environment: Pulse, People, Conversations, Branches, Spaces.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://bro.omixsystems.store/">
-<meta property="og:image" content="https://bro.omixsystems.store/og-image.svg">
-<meta property="og:image:type" content="image/svg+xml">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BRO — Communication, Reimagined">
-<meta name="twitter:description" content="Free, open-source Android communication app with Pulse, branches, and spaces.">
-<meta name="twitter:image" content="https://bro.omixsystems.store/og-image.svg">
-<link rel="canonical" href="https://bro.omixsystems.store/">
-<link rel="sitemap" type="application/xml" href="https://bro.omixsystems.store/sitemap.xml">
-<meta name="description" content="BRO is a living communication environment. Pulse. People. Conversations. Branches. Spaces.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#090A0F;--paper:#F5F2EB;--bone:#EAE7DC;--stone:#D6D2C8;--ink-dim:#7A7568;--ink-faint:#A19D8F;--accent:#2D8C6A;--accent-soft:rgba(45,140,106,0.08);--radius:24px;--radius-sm:10px;--font:'Outfit',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--max:1100px}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-::selection{background:rgba(45,140,106,0.15);color:inherit}
-img{display:block;max-width:100%}
-a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(45,140,106,0.25);transition:border-color .2s}
-a:hover{border-bottom-color:var(--accent)}
+  <!-- Open Graph -->
+  <meta property="og:title" content="BRO — Pure, Dark-First Android Messaging">
+  <meta property="og:description" content="A dark-first Android messaging application built for clarity, privacy, and calm. Real-time sync and pure OLED aesthetics.">
+  <meta property="og:image" content="https://bro.omixsystems.store/assets/branding/nyx/preview-montage.png">
+  <meta property="og:url" content="https://bro.omixsystems.store/">
+  <meta property="og:type" content="website">
 
-/* Header */
-.site-head{position:sticky;top:0;z-index:50;background:rgba(245,242,235,0.92);backdrop-filter:saturate(1.4) blur(18px);border-bottom:1px solid rgba(0,0,0,0.04);padding:18px 32px;display:flex;align-items:center;justify-content:space-between}
-.site-head .logo{font-weight:800;font-size:22px;letter-spacing:-0.03em;color:var(--ink);border:none;line-height:1}
-.site-head .logo img{height:28px;width:auto;vertical-align:middle}
-.nav{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--ink-dim)}
-.nav a{color:var(--ink-dim);border-bottom:none;display:inline-block;position:relative}
-.nav a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:var(--accent);transition:width .25s ease}
-.nav a:hover{color:var(--ink);border-bottom:none}
-.nav a:hover::after{width:100%}
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BRO — Pure, Dark-First Android Messaging">
+  <meta name="twitter:description" content="A dark-first Android messaging application built for clarity, privacy, and calm.">
+  <meta name="twitter:image" content="https://bro.omixsystems.store/assets/branding/nyx/preview-montage.png">
 
-/* Hero */
-.hero{position:relative;padding:140px 32px 120px;overflow:hidden;background:linear-gradient(180deg,#F5F2EB 0%,#EAE7DC 100%);border-bottom:1px solid rgba(0,0,0,0.05)}
-.hero-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:80px;align-items:center}
-.hero-eyebrow{display:inline-block;font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:var(--ink-faint);margin-bottom:16px;border:1px solid rgba(0,0,0,0.08);padding:6px 12px;border-radius:100px}
-.hero h1{font-weight:900;font-size:clamp(48px,7vw,84px);line-height:0.92;letter-spacing:-0.045em;margin-bottom:24px;color:var(--ink)}
-.hero h1 em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--accent);display:block;margin-top:4px}
-.hero p.lead{font-size:20px;color:var(--ink-dim);max-width:480px;line-height:1.5}
-.hero-cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;padding:14px 28px;border-radius:100px;margin-top:28px;border:none;cursor:pointer;transition:transform .2s, box-shadow .2s;box-shadow:0 16px 40px rgba(9,10,15,0.25)}
-.hero-cta:hover{transform:translateY(-2px);box-shadow:0 24px 60px rgba(9,10,15,0.3)}
-.hero-visual{position:relative;padding:24px;background:rgba(255,255,255,0.55);border:1px solid rgba(0,0,0,0.06);border-radius:var(--radius);box-shadow:0 40px 80px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(255,255,255,0.4);backdrop-filter:blur(4px)}
-.phone-mock{aspect-ratio:9/17.5;background:linear-gradient(180deg,#1a1c24,#0d0e14);border-radius:36px;padding:14px;border:1px solid rgba(255,255,255,0.08);box-shadow:0 0 0 1px rgba(255,255,255,0.05) inset, 0 60px 120px rgba(0,0,0,0.3);position:relative}
-.phone-bad{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:28%;height:4px;background:#333;border-radius:100px;z-index:10}
-.phone-content{height:100%;overflow:hidden;border-radius:26px;background:#090A0F;display:flex;align-items:center;justify-content:center;position:relative}
-.phone-content .pulse-preview{text-align:center;padding:20px;color:#fff}
-.phone-content .pulse-preview h3{font-weight:800;font-size:24px;letter-spacing:-0.03em;color:#fff;margin-bottom:8px}
-.phone-content .pulse-preview h3 span{color:#00E5FF}
-.phone-content .pulse-preview p{font-size:13px;color:#8F9CAE}
+  <!-- Design System Tokens & Components -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
 
-/* Sections */
-.section{padding:100px 32px;border-top:1px solid rgba(0,0,0,0.06)}
-.section-inner{max-width:var(--max);margin:0 auto}
-.section-header{text-align:center;margin-bottom:72px}
-.section-header h2{font-weight:800;font-size:clamp(32px,4.2vw,48px);letter-spacing:-0.035em;line-height:1.05;margin-bottom:12px;color:var(--ink)}
-.section-header p{font-size:18px;color:var(--ink-dim);max-width:520px;margin:0 auto}
+  <style>
+    /* ==========================================================================
+       BRO Landing Page Layout & Custom Theming
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* Feature grid */
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
-.feature-card{background:#fff;border:1px solid rgba(0,0,0,0.06);border-radius:var(--radius);padding:36px 28px;transition:box-shadow .2s, transform .2s;box-shadow:0 4px 30px rgba(0,0,0,0.03)}
-.feature-card:hover{box-shadow:0 20px 60px rgba(0,0,0,0.08);transform:translateY(-3px)}
-.feature-card h3{font-weight:700;font-size:20px;margin-bottom:10px;letter-spacing:-0.02em}
-.feature-card p{font-size:15px;color:var(--ink-dim);line-height:1.6}
-.feature-card .tag{display:inline-block;font-family:var(--font);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);border:1px solid var(--accent-soft);padding:3px 8px;border-radius:100px;margin-bottom:14px}
+    html {
+      scroll-behavior: smooth;
+    }
 
-/* Stats / trust */
-.trust{background:var(--ink);color:var(--paper);padding:80px 32px;border-radius:var(--radius);margin-top:80px}
-.trust-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.trust h2{font-weight:800;font-size:32px;letter-spacing:-0.03em;line-height:1.1;margin-bottom:16px}
-.trust p{font-size:16px;color:var(--stone);line-height:1.65;max-width:460px}
-.stats{display:flex;gap:48px;margin-top:24px}
-.stat h4{font-size:36px;font-weight:800;letter-spacing:-0.03em;color:#fff}
-.stat p{font-size:12px;color:var(--stone);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px}
+    body {
+      background-color: var(--nyx-color-bg);
+      color: var(--nyx-color-text);
+      font-family: var(--nyx-font-family);
+      min-height: 100vh;
+      line-height: var(--nyx-line-height-normal);
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* CTA */
-.cta-section{padding:120px 32px;text-align:center;background:linear-gradient(180deg,#F5F2EB,#EAE7DC)}
-.cta-section h2{font-weight:900;font-size:clamp(36px,5vw,64px);letter-spacing:-0.045em;line-height:1.05;margin-bottom:16px;color:var(--ink)}
-.cta-section h2 em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--accent);display:block}
-.cta-section p{font-size:18px;color:var(--ink-dim);max-width:520px;margin:0 auto 32px}
-.cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;padding:16px 32px;border-radius:100px;border:none;cursor:pointer;transition:transform .2s;box-shadow:0 16px 40px rgba(9,10,15,0.25)}
-.cta-btn:hover{transform:translateY(-2px)}
+    /* Ambient background lighting */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 65% 50% at 20% 0%, rgba(119, 100, 255, 0.12), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 15%, rgba(182, 169, 255, 0.06), transparent 55%),
+        radial-gradient(ellipse 70% 60% at 50% 100%, rgba(119, 100, 255, 0.08), transparent 65%);
+      pointer-events: none;
+    }
 
-/* Footer */
-.site-foot{padding:48px 32px;border-top:1px solid rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:space-between;max-width:var(--max);margin:0 auto;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--ink-dim)}
-.site-foot a{color:var(--ink-dim);border-bottom:none}
+    @keyframes landing-ambient-drift {
+      from { transform: translate3d(-1.2%, -0.5%, 0) scale(1); }
+      to { transform: translate3d(1.2%, 0.8%, 0) scale(1.035); }
+    }
 
-@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:48px}.hero-visual{max-width:320px;margin:0 auto}.trust-inner{grid-template-columns:1fr}.stats{gap:32px}.nav{display:none}}
+    body::before {
+      animation: landing-ambient-drift 28s ease-in-out infinite alternate;
+    }
 
-/* Dark mode */
-[data-theme="dark"]{--ink:#F2F5F9;--paper:#090A0F;--bone:#12141A;--stone:#181A22;--ink-dim:#9AA3B2;--ink-faint:#5A6575;--accent:#00E5FF;--accent-soft:rgba(0,229,255,0.10);}
-[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
-[data-theme="dark"] .section{border-top-color:rgba(255,255,255,0.06)}
-[data-theme="dark"] .hero{background:linear-gradient(180deg,#0d0e14 0%,#12141A 100%);border-bottom-color:rgba(255,255,255,0.06)}
-[data-theme="dark"] .hero-visual{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.08)}
-[data-theme="dark"] .feature-card{background:#12141A;border-color:rgba(255,255,255,0.08);color:var(--ink)}
-[data-theme="dark"] .feature-card h3{color:#F2F5F9}
-[data-theme="dark"] .feature-card p{color:var(--ink-dim)}
-[data-theme="dark"] .trust{background:#0d0e14}
-[data-theme="dark"] .cta-section{background:linear-gradient(180deg,#12141A,#090A0F)}
-[data-theme="dark"] .site-foot{border-top-color:rgba(255,255,255,0.08);color:var(--ink-faint)}
-[data-theme="dark"] .nav a{color:var(--ink-dim)}
-[data-theme="dark"] .nav a:hover{color:var(--ink)}
+    .nyx-scroll-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 720ms cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 720ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: var(--scroll-reveal-delay, 0ms);
+    }
 
-</style>
+    .nyx-scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .phone-frame {
+      transition: border-color 420ms ease, box-shadow 420ms ease;
+    }
+
+    .hero-avatar {
+      position: absolute;
+      z-index: 2;
+      left: 2%;
+      bottom: 0;
+      width: clamp(118px, 14vw, 154px);
+      max-height: 78%;
+      object-fit: contain;
+      object-position: bottom;
+      pointer-events: none;
+      filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.28));
+      animation: landing-avatar-float 7.5s ease-in-out infinite;
+    }
+
+    @keyframes landing-avatar-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .phone-showcase-wrapper:hover .phone-frame {
+      border-color: var(--nyx-color-accent-secondary);
+      box-shadow: var(--nyx-shadow-lg), 0 0 38px rgba(119, 100, 255, 0.2);
+    }
+
+    .highlight-visual {
+      transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
+        border-color 420ms ease, box-shadow 420ms ease;
+    }
+
+    .highlight-visual img,
+    .highlight-visual svg {
+      transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .highlight-item:hover .highlight-visual {
+      transform: translateY(-5px);
+      border-color: var(--nyx-color-border-active);
+      box-shadow: var(--nyx-shadow-lg), var(--nyx-shadow-glow-sm);
+    }
+
+    .highlight-item:hover .highlight-visual img,
+    .highlight-item:hover .highlight-visual svg {
+      transform: scale(1.025);
+    }
+
+    .privacy-illustration-wrap img,
+    .privacy-illustration-wrap svg {
+      animation: landing-illustration-drift 7s ease-in-out infinite;
+    }
+
+    @keyframes landing-illustration-drift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body::before,
+      .hero-avatar,
+      .privacy-illustration-wrap img,
+      .privacy-illustration-wrap svg {
+        animation: none !important;
+      }
+
+      .nyx-scroll-reveal,
+      .nyx-scroll-reveal.is-visible,
+      .highlight-visual,
+      .highlight-visual img,
+      .highlight-visual svg,
+      .phone-frame {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    .container {
+      max-width: var(--nyx-container-max-width);
+      margin: 0 auto;
+      padding: 0 var(--nyx-space-6);
+    }
+
+    /* Navigation Bar */
+    .nyx-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--nyx-color-surface-overlay);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--nyx-color-border-subtle);
+      transition: border-color var(--nyx-transition-fast);
+    }
+
+    .nyx-navbar-inner {
+      height: var(--nyx-nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--nyx-space-4);
+    }
+
+    .nyx-logo-link {
+      display: flex;
+      align-items: center;
+      gap: var(--nyx-space-3);
+      text-decoration: none;
+      color: var(--nyx-color-text);
+    }
+
+    .nyx-logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--nyx-radius-sm);
+      flex-shrink: 0;
+    }
+
+    .nyx-logo-text {
+      font-size: 1.25rem;
+      font-weight: var(--nyx-font-weight-extrabold);
+      letter-spacing: var(--nyx-letter-spacing-wider);
+      color: #FFFFFF;
+    }
+
+    .nyx-nav-menu {
+      display: flex;
+      align-items: center;
+      gap: var(--nyx-space-1);
+    }
+
+    .nyx-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--nyx-space-3);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: var(--nyx-space-12) 0 var(--nyx-space-16);
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--nyx-space-10);
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: var(--nyx-space-12);
+      }
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--nyx-space-5);
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: var(--nyx-font-weight-extrabold);
+      line-height: 1.1;
+      letter-spacing: var(--nyx-letter-spacing-tight);
+      color: var(--nyx-color-text);
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #FFFFFF 30%, var(--nyx-color-accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.125rem, 2vw, 1.35rem);
+      color: var(--nyx-color-text-muted);
+      line-height: var(--nyx-line-height-normal);
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--nyx-space-4);
+      align-items: center;
+      margin-top: var(--nyx-space-2);
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: var(--nyx-space-2);
+      color: var(--nyx-color-text-subtle);
+      font-size: var(--nyx-font-size-xs);
+      margin-top: var(--nyx-space-1);
+    }
+
+    .hero-trust-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--nyx-color-border);
+    }
+
+    /* Product Showcase Phone Frame */
+    .phone-showcase-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .phone-glow {
+      position: absolute;
+      width: 320px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(119, 100, 255, 0.22) 0%, rgba(119, 100, 255, 0) 70%);
+      filter: blur(40px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .phone-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 380px;
+      background-color: var(--nyx-color-bg);
+      border: 3px solid var(--nyx-color-border);
+      border-radius: 36px;
+      box-shadow: var(--nyx-shadow-lg), 0 0 30px rgba(0,0,0,0.8);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Phone Status Bar */
+    .phone-status-bar {
+      height: 28px;
+      padding: 0 var(--nyx-space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--nyx-color-text-muted);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .phone-status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Phone App Bar */
+    .phone-app-bar {
+      padding: var(--nyx-space-3) var(--nyx-space-4);
+      background-color: var(--nyx-color-bg);
+      border-bottom: 1px solid var(--nyx-color-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .phone-peer-info {
+      display: flex;
+      align-items: center;
+      gap: var(--nyx-space-3);
+    }
+
+    .phone-peer-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7764FF, #3B3E8F);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .phone-peer-name {
+      font-size: 14px;
+      font-weight: var(--nyx-font-weight-semibold);
+      color: var(--nyx-color-text);
+      line-height: 1.2;
+    }
+
+    .phone-peer-status {
+      font-size: 11px;
+      color: var(--nyx-color-status-success);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .phone-actions {
+      display: flex;
+      gap: var(--nyx-space-2);
+      color: var(--nyx-color-text-muted);
+    }
+
+    /* Phone Chat Body */
+    .phone-chat-body {
+      padding: var(--nyx-space-4);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background-color: var(--nyx-color-bg);
+      min-height: 380px;
+    }
+
+    .date-separator {
+      align-self: center;
+      padding: 3px 10px;
+      background-color: var(--nyx-color-surface);
+      border: 1px solid var(--nyx-color-border);
+      border-radius: var(--nyx-radius-full);
+      font-size: 10px;
+      color: var(--nyx-color-text-subtle);
+      margin: var(--nyx-space-2) 0;
+    }
+
+    /* Phone Composer */
+    .phone-composer {
+      padding: var(--nyx-space-3);
+      background-color: var(--nyx-color-bg);
+      border-top: 1px solid var(--nyx-color-border-subtle);
+    }
+
+    .phone-composer-inner {
+      background-color: var(--nyx-color-surface);
+      border: 1px solid var(--nyx-color-border);
+      border-radius: 20px;
+      padding: 6px 8px 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phone-composer-placeholder {
+      font-size: 13px;
+      color: var(--nyx-color-text-subtle);
+      flex: 1;
+    }
+
+    .phone-send-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--nyx-color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Section Highlights */
+    .section-highlights {
+      padding: var(--nyx-space-16) 0;
+      border-top: 1px solid var(--nyx-color-border-subtle);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto var(--nyx-space-12);
+    }
+
+    .highlight-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--nyx-space-8);
+      align-items: center;
+      margin-bottom: var(--nyx-space-16);
+    }
+
+    @media (min-width: 900px) {
+      .highlight-item {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--nyx-space-12);
+      }
+
+      .highlight-item--reverse {
+        direction: rtl;
+      }
+
+      .highlight-item--reverse > * {
+        direction: ltr;
+      }
+    }
+
+    .highlight-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--nyx-space-3);
+    }
+
+    .highlight-visual {
+      background-color: var(--nyx-color-surface-subtle);
+      border: 1px solid var(--nyx-color-border);
+      border-radius: var(--nyx-radius-xl);
+      padding: var(--nyx-space-6);
+      box-shadow: var(--nyx-shadow-md);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .highlight-visual img,
+    .highlight-visual svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    /* Section Privacy */
+    .section-privacy {
+      padding: var(--nyx-space-16) 0;
+      border-top: 1px solid var(--nyx-color-border-subtle);
+    }
+
+    .privacy-card {
+      background: linear-gradient(145deg, var(--nyx-color-surface) 0%, #0E0F17 100%);
+      border: 1px solid var(--nyx-color-border);
+      border-radius: var(--nyx-radius-xl);
+      padding: var(--nyx-space-10) var(--nyx-space-8);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--nyx-space-8);
+      align-items: center;
+      box-shadow: var(--nyx-shadow-lg);
+    }
+
+    @media (min-width: 900px) {
+      .privacy-card {
+        grid-template-columns: 0.9fr 1.1fr;
+        padding: var(--nyx-space-12);
+      }
+    }
+
+    .privacy-illustration-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .privacy-illustration-wrap img,
+    .privacy-illustration-wrap svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+    }
+
+    .privacy-points {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--nyx-space-4);
+      margin-top: var(--nyx-space-6);
+    }
+
+    @media (min-width: 600px) {
+      .privacy-points {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .privacy-point {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .privacy-point-title {
+      font-size: var(--nyx-font-size-sm);
+      font-weight: var(--nyx-font-weight-semibold);
+      color: var(--nyx-color-text);
+      display: flex;
+      align-items: center;
+      gap: var(--nyx-space-2);
+    }
+
+    .privacy-point-desc {
+      font-size: var(--nyx-font-size-xs);
+      color: var(--nyx-color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* Section Final Download CTA */
+    .section-download {
+      padding: var(--nyx-space-16) 0;
+      border-top: 1px solid var(--nyx-color-border-subtle);
+    }
+
+    .download-card {
+      background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(119, 100, 255, 0.16), transparent 70%),
+                  var(--nyx-color-surface);
+      border: 1px solid var(--nyx-color-border);
+      border-radius: var(--nyx-radius-xl);
+      padding: var(--nyx-space-12) var(--nyx-space-6);
+      text-align: center;
+      box-shadow: var(--nyx-shadow-lg), var(--nyx-shadow-glow);
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .download-card h2 {
+      margin-bottom: var(--nyx-space-3);
+    }
+
+    .download-card p {
+      max-width: 520px;
+      margin: 0 auto var(--nyx-space-8);
+    }
+
+    .download-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--nyx-space-3);
+    }
+
+    .arch-downloads {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--nyx-space-2);
+      margin-top: var(--nyx-space-4);
+    }
+
+    .arch-link {
+      font-size: var(--nyx-font-size-xs);
+      color: var(--nyx-color-text-muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: var(--nyx-radius-sm);
+      border: 1px solid var(--nyx-color-border-subtle);
+      background-color: var(--nyx-color-surface-subtle);
+      transition: all var(--nyx-transition-fast);
+    }
+
+    .arch-link:hover {
+      color: var(--nyx-color-text);
+      border-color: var(--nyx-color-border);
+      background-color: var(--nyx-color-surface-elevated);
+    }
+
+    .arch-link:focus-visible {
+      outline: 2px solid var(--nyx-color-accent);
+      outline-offset: 2px;
+    }
+
+    /* Footer */
+    .nyx-footer {
+      border-top: 1px solid var(--nyx-color-border-subtle);
+      padding: var(--nyx-space-12) 0 var(--nyx-space-8);
+      background-color: var(--nyx-color-bg);
+      font-size: var(--nyx-font-size-sm);
+      color: var(--nyx-color-text-muted);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: var(--nyx-space-6);
+      margin-bottom: var(--nyx-space-8);
+    }
+
+    @media (min-width: 768px) {
+      .footer-top {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--nyx-space-4);
+      align-items: center;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--nyx-color-border-subtle);
+      padding-top: var(--nyx-space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--nyx-space-4);
+      color: var(--nyx-color-text-subtle);
+      font-size: var(--nyx-font-size-xs);
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--nyx-space-4);
+    }
+
+    /* Mobile adjustments & Design Motion */
+    @media (max-width: 640px) {
+      .nyx-nav-menu {
+        display: none;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-actions .nyx-btn {
+        width: 100%;
+      }
+      .hero-trust {
+        flex-wrap: wrap;
+        gap: var(--nyx-space-2) var(--nyx-space-3);
+      }
+      .phone-showcase-wrapper {
+        flex-direction: column;
+      }
+      .hero-avatar {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        z-index: 1;
+        align-self: flex-end;
+        width: clamp(92px, 22vw, 118px);
+        max-height: none;
+        margin-bottom: var(--nyx-space-2);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 var(--nyx-space-4);
+      }
+      .hero-section {
+        padding: var(--nyx-space-8) 0 var(--nyx-space-12);
+      }
+      .hero-title {
+        font-size: clamp(1.85rem, 8.5vw, 2.5rem);
+        word-break: break-word;
+      }
+      .hero-trust {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .hero-trust-dot {
+        display: none;
+      }
+      .phone-frame {
+        border-radius: 26px;
+        border-width: 2px;
+        max-width: 100%;
+      }
+      .phone-chat-body {
+        padding: var(--nyx-space-3);
+        min-height: 330px;
+      }
+      .nyx-chat-bubble {
+        max-width: 88%;
+        font-size: 0.875rem;
+      }
+      .highlight-visual {
+        padding: var(--nyx-space-3);
+        border-radius: var(--nyx-radius-lg);
+      }
+      .privacy-card {
+        padding: var(--nyx-space-6) var(--nyx-space-4);
+        border-radius: var(--nyx-radius-lg);
+      }
+      .download-card {
+        padding: var(--nyx-space-8) var(--nyx-space-4);
+        border-radius: var(--nyx-radius-lg);
+      }
+      .arch-downloads {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .arch-link {
+        text-align: center;
+        padding: 8px 12px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .nyx-navbar-inner {
+        gap: 6px;
+      }
+      .nyx-nav-actions {
+        gap: 6px;
+      }
+      .nyx-nav-actions .nyx-btn--sm {
+        padding: 0.4rem 0.65rem;
+        font-size: var(--nyx-font-size-xs);
+      }
+      .nyx-nav-actions .nyx-btn--secondary span {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header class="site-head" role="banner">
-<a href="/" class="logo" aria-label="BRO Home" style="display:inline-flex;align-items:center;gap:10px;border:none;color:inherit"><img src="/app-logo.png" alt="BRO" style="height:32px;width:auto;border-radius:8px;display:block"></a>
-<nav class="nav" aria-label="Primary">
-<a href="#features">Features</a>
-<a href="#about">About</a>
-<a href="#download">Download</a>
-<a href="https://github.com/marvel-254/bro">Source</a>
-<button onclick="toggleTheme()" aria-label="Toggle dark mode" style="margin-left:8px;background:transparent;border:1px solid rgba(0,0,0,0.12);border-radius:100px;padding:6px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-dim);transition:background .2s" onmouseover="this.style.background='rgba(0,0,0,0.04)';this.style.color='var(--ink)'" onmouseout="this.style.background='transparent';this.style.color='var(--ink-dim)'">◐</button>
-</nav>
-</header>
+  <!-- Sticky Top Navigation -->
+  <header class="nyx-navbar">
+    <div class="container">
+      <div class="nyx-navbar-inner">
+        
+        <a href="index.html" class="nyx-logo-link" aria-label="BRO Homepage">
+          <img src="assets/branding/bro/logo.svg" alt="BRO Logo" class="nyx-logo-icon" width="34" height="34">
+          <span class="nyx-logo-text">BRO</span>
+        </a>
 
-<main>
-<section class="hero" aria-label="Introduction">
-<div class="hero-inner">
-<div>
-<div class="hero-eyebrow">Android / Open Source / GPL-3.0</div>
-<h1>TALK. CONNECT. EXIST.<br><em>Communication, reimagined.</em></h1>
-<p class="lead">BRO is not another chat app. It is a living environment built around conversations, people, spaces, and presence — with branching, real-time sync, and discovery at its core.</p>
-<a href="#download" class="hero-cta">Download APK →</a>
-</div>
-<div class="hero-visual" aria-hidden="true">
-<div class="phone-mock">
-<div class="phone-bad"></div>
-<div class="phone-content">
-<div class="pulse-preview">
-<h3>PULSE <span>LIVE</span></h3>
-<p>Active people · Live conversations · Recent activity</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+        <!-- Desktop Navigation Links -->
+        <nav class="nyx-nav-menu" aria-label="Primary Navigation">
+          <a href="#features" class="nyx-nav-link">Highlights</a>
+          <a href="#privacy" class="nyx-nav-link">Privacy &amp; Trust</a>
+          <a href="design-system.html" class="nyx-nav-link">Design System</a>
+        </nav>
 
-<section class="section" id="features" aria-label="Features">
-<div class="section-inner">
-<div class="section-header">
-<h2>Built for real communication</h2>
-<p>Every feature serves the loop: discover → connect → talk → branch → stay present.</p>
-</div>
-<div class="features">
-<article class="feature-card">
-<div class="tag">Discovery</div>
-<h3>Pulse</h3>
-<p>Not a feed. A real-time snapshot of your communication world: active people, live conversations, recommended spaces, and recent activity — all in one view.</p>
-</article>
-<article class="feature-card">
-<div class="tag">People</div>
-<h3>People</h3>
-<p>Search, discover, and connect. See mutual spaces, follow conversations, send messages — without turning into a follower system.</p>
-</article>
-<article class="feature-card">
-<div class="tag">Conversations</div>
-<h3>Conversations</h3>
-<p>Direct and group messaging with real-time sync, typing indicators, delivery states, reactions, and contextual branches off any message.</p>
-</article>
-<article class="feature-card">
-<div class="tag">Branches</div>
-<h3>Conversation Branches</h3>
-<p>A message can grow branches. Context is preserved: see who started it, who is in it, and where it belongs inside the conversation.</p>
-</article>
-<article class="feature-card">
-<div class="tag">Spaces</div>
-<h3>Spaces</h3>
-<p>Communities organized around shared interests. Conversations flow naturally within spaces — not buried in channels.</p>
-</article>
-<article class="feature-card">
-<div class="tag">Presence</div>
-<h3>Presence</h3>
-<p>Real-time online status, typing indicators, message delivery states, and conversation activity — everywhere in the app.</p>
-</article>
-</div>
-</div>
-</section>
+        <!-- Navbar Action Buttons -->
+        <div class="nyx-nav-actions">
+          <a href="https://github.com/marvel-254/chat-app" class="nyx-btn nyx-btn--secondary nyx-btn--sm" target="_blank" rel="noopener" aria-label="GitHub Repository">
+            <svg class="nyx-icon nyx-icon--sm" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a href="#download" class="nyx-btn nyx-btn--primary nyx-btn--sm">Get BRO</a>
+        </div>
 
-<section class="section" id="about" aria-label="About">
-<div class="section-inner">
-<div class="trust">
-<div class="trust-inner">
-<div>
-<h2>Free. Open. Your data.</h2>
-<p>BRO is released under the GNU General Public License (GPL-3.0-or-later). No proprietary SDKs, no tracking, no ads. Only the <code>INTERNET</code> permission is requested. Source is available at GitHub.</p>
-<div class="stats">
-<div class="stat"><h4>GPL-3.0</h4><p>License</p></div>
-<div class="stat"><h4>TypeScript</h4><p>Code</p></div>
-<div class="stat"><h4>42</h4><p>Tests passing</p></div>
-</div>
-</div>
-<div style="font-family:var(--serif);font-size:48px;color:rgba(255,255,255,0.08);line-height:1;letter-spacing:-0.04em">TALK.<br>CONNECT.<br>EXIST.</div>
-</div>
-</div>
-</div>
-</section>
+      </div>
+    </div>
+  </header>
 
-<section class="cta-section" id="download" aria-label="Download">
-<div style="max-width:var(--max);margin:0 auto">
-<h2>Get BRO <em>today</em></h2>
-<p>Download the debug APK from GitHub Releases. For F-Droid, search <strong>BRO</strong> once the submission completes.</p>
-<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
-<a href="https://github.com/marvel-254/bro/releases/tag/v0.1.0" class="cta-btn">Download APK from GitHub</a>
-<a href="https://bro.omixsystems.store/download.html" class="cta-btn" style="background:transparent;color:var(--ink);border:1.5px solid rgba(0,0,0,0.15);box-shadow:none">Download page →</a>
-</div>
-<p style="margin-top:12px;font-size:13px;color:var(--ink-faint)">Also available via <a href="https://f-droid.org/" style="color:var(--ink-dim)">F-Droid</a> and on <a href="https://github.com/marvel-254/bro">GitHub Source</a>.</p>
-</div>
-</section>
-</main>
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <!-- Left Side: Editorial Typography & Conversion CTAs -->
+        <div class="hero-content">
+          <h1 class="hero-title nyx-motion-fade-up nyx-motion-delay-1">
+            Your people.<br>
+            Your space.<br>
+            <span>Your conversations.</span>
+          </h1>
 
-<footer class="site-foot" role="contentinfo">
-<div>
-<strong>BRO</strong> — <a href="https://github.com/marvel-254/bro">github.com/marvel-254/bro</a>
-</div>
-<div style="display:flex;gap:24px">
-<a href="/PRIVACY.md">Privacy Policy</a>
-<a href="https://marvel-254.github.io/bro/">Hosted Privacy</a>
-<a href="https://github.com/marvel-254/bro/blob/main/CHANGELOG.md">Changelog</a>
-</div>
-</footer>
+          <p class="hero-lead nyx-motion-fade-up nyx-motion-delay-2">
+            A better way to stay connected.
+          </p>
 
+          <div class="hero-actions nyx-motion-fade-up nyx-motion-delay-3">
+            <a id="hero-download-btn" href="https://github.com/marvel-254/chat-app/releases/latest/download/app-arm64-v8a-release.apk" class="nyx-btn nyx-btn--primary nyx-btn--lg">
+              <svg class="nyx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span id="hero-download-label">Get BRO for Android</span>
+            </a>
 
-<script>
-function toggleTheme(){const html=document.documentElement;const t=html.getAttribute('data-theme');if(t==='dark'){html.removeAttribute('data-theme');localStorage.setItem('broTheme','light');}else{html.setAttribute('data-theme','dark');localStorage.setItem('broTheme','dark');}}
-(function(){const s=localStorage.getItem('broTheme');if(s==='dark')document.documentElement.setAttribute('data-theme','dark');})();
-</script>
+            <a href="#features" class="nyx-btn nyx-btn--secondary nyx-btn--lg">
+              Explore features
+            </a>
+          </div>
+
+          <div class="hero-trust nyx-motion-fade-up nyx-motion-delay-4">
+            <span>Free to download &amp; use</span>
+            <span class="hero-trust-dot"></span>
+            <span>Row-Level Security</span>
+            <span class="hero-trust-dot"></span>
+            <span>No tracking or ads</span>
+          </div>
+        </div>
+
+        <!-- Right Side: Illustrative BRO Phone Showcase -->
+        <div class="phone-showcase-wrapper" aria-label="BRO Application Interface Preview">
+          <img class="hero-avatar" src="assets/illustrations/bro-welcome-avatar.png" alt="The BRO welcome character waving">
+          <div class="phone-glow nyx-motion-breathe" aria-hidden="true"></div>
+          
+          <div class="phone-frame nyx-motion-float">
+            <!-- Android System Status Bar -->
+            <div class="phone-status-bar" aria-hidden="true">
+              <span>9:41</span>
+              <div class="phone-status-icons">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h20V2z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="6" width="18" height="12" rx="2"/><rect x="4" y="8" width="14" height="8" rx="1"/></svg>
+              </div>
+            </div>
+
+            <!-- BRO Top Chat Bar -->
+            <div class="phone-app-bar">
+              <div class="phone-peer-info">
+                <div class="phone-peer-avatar" aria-hidden="true">E</div>
+                <div>
+                  <div class="phone-peer-name">Elena Rostova</div>
+                  <div class="phone-peer-status">
+                    Active now
+                  </div>
+                </div>
+              </div>
+              <div class="phone-actions" aria-hidden="true">
+                <svg class="nyx-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <svg class="nyx-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+              </div>
+            </div>
+
+            <!-- Chat Stream Preview -->
+            <div class="phone-chat-body">
+              <div class="date-separator">Today</div>
+
+              <!-- Inbound message -->
+              <div class="nyx-chat-bubble nyx-chat-bubble--in">
+                <span>Hey! Did you see the new dark theme build?</span>
+                <div class="nyx-chat-meta nyx-chat-meta--in">9:38 AM</div>
+              </div>
+
+              <!-- Outbound message 1 (Top of group) -->
+              <div class="nyx-chat-bubble nyx-chat-bubble--out nyx-chat-bubble--grouped-bottom">
+                <span>Just installed it. The violet accents and OLED blacks look incredible.</span>
+              </div>
+
+              <!-- Outbound message 2 (Bottom of group, with read checkmarks) -->
+              <div class="nyx-chat-bubble nyx-chat-bubble--out nyx-chat-bubble--grouped-top">
+                <span>Real-time sync feels instant too.</span>
+                <div class="nyx-chat-meta nyx-chat-meta--out">
+                  <span>9:39 AM</span>
+                  <span class="nyx-receipt-check" title="Read">
+                    <svg style="width: 13px; height: 13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                      <polyline points="15 6 9 13 6 10"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Inbound message 2 -->
+              <div class="nyx-chat-bubble nyx-chat-bubble--in">
+                <span>Clean layout, no distractions. Exactly what chat should feel like.</span>
+                <div class="nyx-chat-meta nyx-chat-meta--in">9:41 AM</div>
+              </div>
+
+            </div>
+
+            <!-- Phone Composer Bar -->
+            <div class="phone-composer">
+              <div class="phone-composer-inner">
+                <svg class="nyx-icon" style="color: var(--nyx-color-text-subtle);" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span class="phone-composer-placeholder">Message</span>
+                <button type="button" class="phone-send-btn" aria-label="Send message">
+                  <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION A: Product Highlights -->
+  <section class="section-highlights" id="features">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="nyx-label-text">Product Highlights</span>
+        <h2 class="nyx-h2" style="margin-top: var(--nyx-space-2); margin-bottom: var(--nyx-space-3);">Engineered for clarity and calm</h2>
+        <p class="nyx-lead">Every interaction is designed to respect your focus and reduce cognitive fatigue.</p>
+      </div>
+
+      <!-- Highlight 1: Smart Message Grouping -->
+      <div class="highlight-item">
+        <div class="highlight-content">
+          <h3 class="nyx-h2">Smart Message Grouping</h3>
+          <p class="nyx-lead">Consecutive thoughts merge seamlessly, keeping conversations clean without visual clutter.</p>
+        </div>
+        <div class="highlight-visual">
+          <img src="assets/illustrations/smart-grouping.svg" alt="Illustration demonstrating BRO smart message grouping with adaptive corner radii" loading="lazy">
+        </div>
+      </div>
+
+      <!-- Highlight 2: Real-Time Sync & Receipts (Alternated Layout) -->
+      <div class="highlight-item highlight-item--reverse">
+        <div class="highlight-content">
+          <h3 class="nyx-h2">Real-Time Sync &amp; Receipts</h3>
+          <p class="nyx-lead">Instant message synchronization, active typing awareness, and clear delivery receipts keep you in rhythm.</p>
+        </div>
+        <div class="highlight-visual">
+          <img src="assets/illustrations/realtime-sync.svg" alt="Illustration showing real-time delivery synchronization and live typing broadcasts" loading="lazy">
+        </div>
+      </div>
+
+      <!-- Highlight 3: Dark-First Architecture -->
+      <div class="highlight-item">
+        <div class="highlight-content">
+          <h3 class="nyx-h2">Cinematic Dark-First Design</h3>
+          <p class="nyx-lead">True OLED blacks and restful violet tones engineered for low eye strain and maximum battery efficiency.</p>
+        </div>
+        <div class="highlight-visual">
+          <img src="assets/illustrations/oled-depth.svg" alt="Illustration of BRO layered OLED surface depth and contrast system" loading="lazy">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION B: Privacy & Trust -->
+  <section class="section-privacy" id="privacy">
+    <div class="container">
+      
+      <div class="privacy-card">
+        
+        <div class="privacy-illustration-wrap">
+          <img src="assets/illustrations/privacy-shield.svg" alt="Security shield vector symbolizing verified Row-Level Security and privacy protections" loading="lazy">
+        </div>
+
+        <div>
+          <span class="nyx-label-text">Privacy &amp; Trust</span>
+          <h2 class="nyx-h2" style="margin-top: var(--nyx-space-2); margin-bottom: var(--nyx-space-3);">Private by architecture, not marketing claims</h2>
+          <p class="nyx-body">
+            BRO is built with a minimal data footprint and strong database isolation. We do not track your activity, scan your address book, or monetize your conversations.
+          </p>
+
+          <div class="privacy-points">
+            <div class="privacy-point">
+              <div class="privacy-point-title">
+                <svg class="nyx-icon nyx-icon--sm" style="color: var(--nyx-color-status-success);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Row-Level Security
+              </div>
+              <div class="privacy-point-desc">Postgres RLS guarantees participants only ever access their own conversations.</div>
+            </div>
+
+            <div class="privacy-point">
+              <div class="privacy-point-title">
+                <svg class="nyx-icon nyx-icon--sm" style="color: var(--nyx-color-status-success);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Zero Telemetry
+              </div>
+              <div class="privacy-point-desc">No tracking SDKs, no behavioral profiling, and no third-party advertisers.</div>
+            </div>
+
+            <div class="privacy-point">
+              <div class="privacy-point-title">
+                <svg class="nyx-icon nyx-icon--sm" style="color: var(--nyx-color-status-success);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Minimal Permissions
+              </div>
+              <div class="privacy-point-desc">No phone number requirement or invasive contacts access to begin messaging.</div>
+            </div>
+
+            <div class="privacy-point">
+              <div class="privacy-point-title">
+                <svg class="nyx-icon nyx-icon--sm" style="color: var(--nyx-color-status-success);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Free to use
+              </div>
+              <div class="privacy-point-desc">Transparent code that you can inspect, verify, build, and run yourself.</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION C: Final Download Call to Action -->
+  <section class="section-download" id="download">
+    <div class="container">
+      
+      <div class="download-card">
+        <div style="display: flex; justify-content: center; margin-bottom: var(--nyx-space-4);">
+          <img src="assets/branding/bro/logo.svg" alt="BRO Android App Icon" width="76" height="76" style="border-radius: 18px; box-shadow: var(--nyx-shadow-glow);">
+        </div>
+        <span class="nyx-label-text">Ready for Android</span>
+        <h2 class="nyx-h1" style="margin-top: var(--nyx-space-2);">Experience calmer conversations</h2>
+        <p class="nyx-lead">
+          Download BRO for Android and enjoy messaging crafted for clarity, privacy, and speed.
+        </p>
+
+        <div class="download-cta-group">
+          <!-- Primary Download Button -->
+          <a id="main-download-btn" href="https://github.com/marvel-254/chat-app/releases/latest/download/app-arm64-v8a-release.apk" class="nyx-btn nyx-btn--primary nyx-btn--lg">
+            <svg class="nyx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="main-download-label">Download BRO for Android (APK)</span>
+          </a>
+
+          <!-- Dynamic Release Status Note -->
+          <div id="release-info" class="nyx-caption" style="color: var(--nyx-color-accent-secondary);">
+            Latest release • arm64-v8a / armeabi-v7a / x86_64
+          </div>
+
+          <!-- Architecture Specific APK Links -->
+          <div class="arch-downloads">
+            <span class="nyx-caption" style="align-self: center; margin-right: 4px;">Target architecture:</span>
+            <a id="arch-arm64" href="https://github.com/marvel-254/chat-app/releases/latest/download/app-arm64-v8a-release.apk" class="arch-link">arm64-v8a (Standard)</a>
+            <a id="arch-v7a" href="https://github.com/marvel-254/chat-app/releases/latest/download/app-armeabi-v7a-release.apk" class="arch-link">armeabi-v7a (32-bit)</a>
+            <a id="arch-x86" href="https://github.com/marvel-254/chat-app/releases/latest/download/app-x86_64-release.apk" class="arch-link">x86_64 (Emulator)</a>
+            <a href="https://github.com/marvel-254/chat-app/releases/latest" class="arch-link" target="_blank" rel="noopener">All Releases &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="nyx-footer">
+    <div class="container">
+      
+      <div class="footer-top">
+        <div style="display: flex; align-items: center; gap: var(--nyx-space-3);">
+          <img src="assets/branding/bro/logo.svg" alt="BRO Logo" class="nyx-logo-icon" width="28" height="28" style="border-radius: 6px;">
+          <div>
+            <span style="font-weight: var(--nyx-font-weight-bold); color: var(--nyx-color-text);">BRO</span>
+            <span style="color: var(--nyx-color-text-subtle); margin-left: 8px;">A beautifully dark messaging app</span>
+          </div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="#features" class="nyx-link">Highlights</a>
+          <a href="#privacy" class="nyx-link">Privacy</a>
+          <a href="#download" class="nyx-link">Download</a>
+          <a href="design-system.html" class="nyx-link">Design System</a>
+          <a href="https://github.com/marvel-254/chat-app" class="nyx-link" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 BRO Project. All rights reserved.</div>
+        <div class="footer-legal-links">
+          <a href="legal/terms.html" class="nyx-link">Terms of Service</a>
+          <a href="legal/privacy.html" class="nyx-link">Privacy Policy</a>
+          <a href="legal/cookie.html" class="nyx-link">Cookie Policy</a>
+          <a href="https://github.com/marvel-254/chat-app/blob/main/LICENSE" class="nyx-link" target="_blank" rel="noopener">License</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scroll-triggered reveals; content and copy remain unchanged. -->
+  <script>
+    (function() {
+      const reduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = document.querySelectorAll(
+        '.section-header, .highlight-item, .privacy-card, .download-card, .footer-top, .footer-bottom'
+      );
+
+      if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+      targets.forEach((target, index) => {
+        target.classList.add('nyx-scroll-reveal');
+        target.style.setProperty('--scroll-reveal-delay', `${(index % 3) * 80}ms`);
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -36px 0px' });
+
+      targets.forEach((target) => observer.observe(target));
+    })();
+  </script>
+
+  <!-- Dynamic GitHub Release Resolver -->
+  <script>
+    (async function() {
+      const repo = 'marvel-254/chat-app';
+      const mainBtn = document.getElementById('main-download-btn');
+      const mainLabel = document.getElementById('main-download-label');
+      const heroBtn = document.getElementById('hero-download-btn');
+      const heroLabel = document.getElementById('hero-download-label');
+      const infoEl = document.getElementById('release-info');
+      const linkArm64 = document.getElementById('arch-arm64');
+      const linkV7a = document.getElementById('arch-v7a');
+      const linkX86 = document.getElementById('arch-x86');
+
+      function formatBytes(bytes) {
+        if (!bytes) return '';
+        const mb = (bytes / (1024 * 1024)).toFixed(1);
+        return mb + ' MB';
+      }
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
+        if (!res.ok) throw new Error('Release fetch status: ' + res.status);
+        const release = await res.json();
+        const assets = release.assets || [];
+
+        const arm64 = assets.find(a => a.name.includes('arm64-v8a'));
+        const v7a = assets.find(a => a.name.includes('armeabi-v7a'));
+        const x86 = assets.find(a => a.name.includes('x86_64'));
+        const primary = arm64 || assets[0];
+
+        if (primary) {
+          const sizeStr = formatBytes(primary.size);
+          const btnText = `Download BRO for Android (${release.tag_name || 'Latest'})`;
+          
+          if (mainBtn) mainBtn.href = primary.browser_download_url;
+          if (mainLabel) mainLabel.textContent = btnText;
+          if (heroBtn) heroBtn.href = primary.browser_download_url;
+          if (heroLabel) heroLabel.textContent = btnText;
+
+          if (infoEl) {
+            infoEl.textContent = `${release.tag_name} • ${primary.name} ${sizeStr ? '(' + sizeStr + ')' : ''}`;
+          }
+        }
+
+        if (arm64 && linkArm64) linkArm64.href = arm64.browser_download_url;
+        if (v7a && linkV7a) linkV7a.href = v7a.browser_download_url;
+        if (x86 && linkX86) linkX86.href = x86.browser_download_url;
+
+      } catch (err) {
+        // Fall back gracefully to stable pre-configured release URLs
+        if (infoEl) {
+          infoEl.textContent = 'Latest Release • 3 APK builds: arm64, armeabi-v7a, x86_64';
+        }
+      }
+    })();
+  </script>
+
 </body>
 </html>

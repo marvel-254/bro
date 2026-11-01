@@ -1,119 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0e0318">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="/icon-192.png">
-<title>BRO — Download APK</title>
-<meta name="description" content="Download BRO for Android. Get the latest APK instantly, read the changelog, and install.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/vapor.css">
-<style>
-main{flex:1;max-width:760px;margin:0 auto;padding:88px 24px 110px;position:relative;z-index:1}
-.page-head{margin-bottom:48px}
-.page-head h1{margin:18px 0 14px}
-.hero-card{text-align:center;padding:56px 28px;box-shadow:var(--glow-cta)}
-.hero-card h2{margin:16px 0 8px}
-.hero-card p{color:var(--ink-dim);margin-bottom:28px;font-size:14px}
-.hero-card .btn{font-size:15px;padding:16px 34px}
-.build-line{margin-top:20px}
-.section{padding:40px 0;border-bottom:1px solid var(--line-soft)}
-.section:last-of-type{border-bottom:none}
-.section h2{margin:14px 0 8px}
-.section .lede{margin-bottom:8px}
-.release{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid var(--line-soft)}
-.release:last-child{border-bottom:none;padding-bottom:0}
-.release h3{font-size:15px;font-weight:700}
-.release h3 a{color:var(--ink)}
-.release h3 a:hover{color:var(--cyan);text-shadow:var(--glow-cyan-sm)}
-.changelog{font-size:13px;line-height:1.75;color:var(--ink-dim)}
-.changelog ul{padding-left:18px}
-.changelog strong{color:var(--ink)}
-.steps{padding-left:18px;line-height:2;font-size:14px;color:var(--ink-dim)}
-.steps strong{color:var(--ink)}
-code{font-family:var(--mono);font-size:12px;color:var(--cyan);background:rgba(0,255,255,.07);padding:2px 6px;border-radius:4px}
-.alt-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-.topnav{display:flex;justify-content:space-between;align-items:center}
-@media(max-width:640px){main{padding:56px 20px 88px}.release{flex-direction:column;align-items:flex-start;gap:14px}.hero-card{padding:44px 20px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRO — Download</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // The landing page now owns the download experience (see /#download).
+    // This stub keeps old /download.html links working.
+    location.replace("/#download");
+  </script>
 </head>
 <body>
-<div class="scanlines" aria-hidden="true"></div>
-
-<header class="site-head" role="banner">
-  <a href="/" class="logo">BRO</a>
-  <nav class="nav" aria-label="Primary">
-    <a href="/">Home</a>
-  </nav>
-</header>
-
-<main>
-<header class="page-head">
-  <div class="topnav">
-    <div class="eyebrow">Download</div>
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-  </div>
-  <h1 class="display">Get <span class="glow-cyan">BRO</span><br>on Android</h1>
-  <p class="lede">One tap, instant download. No accounts, no stores, no waiting rooms.</p>
-</header>
-
-<section aria-label="Latest build">
-  <div class="hero-card card">
-    <div class="dots" style="justify-content:center" aria-hidden="true"><i></i><i></i><i></i></div>
-    <h2 class="display">Latest build</h2>
-    <p><span class="pulse-dot"></span>&nbsp; Continuous — rebuilt on every release, hosted for instant download.</p>
-    <a data-download="arm64" href="https://github.com/marvel-254/chat-app/releases/latest/download/app-arm64-v8a-release.apk" class="btn btn-magenta"><span>⬇ Download APK</span></a>
-    <p class="meta build-line">Always the newest release, served straight from the build pipeline. Android 5+ · 64-bit · ~20 MB <span class="cursor"></span></p>
-    <p class="meta" style="margin-top:8px">On an older 32-bit phone? <a data-download="armeabi" href="https://github.com/marvel-254/chat-app/releases/latest/download/app-armeabi-v7a-release.apk">Get the 32-bit build (~19 MB)</a>. Changelog & every release: <a href="https://github.com/marvel-254/chat-app/releases">github.com/marvel-254/chat-app/releases</a>.</p>
-  </div>
-</section>
-
-<section class="section" aria-label="Install guide">
-  <div class="eyebrow">Manual</div>
-  <h2 class="display">Install guide</h2>
-  <div class="card">
-    <ol class="steps">
-      <li><strong>Download</strong> the APK with the big button above.</li>
-      <li><strong>Enable</strong> "Install unknown apps" for your browser in Android Settings.</li>
-      <li><strong>Install</strong> the APK. BRO runs on Android 7+.</li>
-      <li><strong>Join</strong> — create an account inside the app, then tap the confirmation link we email you before signing in.</li>
-    </ol>
-    <p class="meta" style="margin-top:14px">No tracking, no ads, only <code>INTERNET</code> permission. © 2026 marvel-254 — all rights reserved.</p>
-  </div>
-</section>
-
-<section class="section" aria-label="Alternatives">
-  <div class="eyebrow">Elsewhere</div>
-  <h2 class="display">Alternatives</h2>
-  <p class="lede">Prefer open-source repositories or a dedicated marketplace.</p>
-  <div class="alt-row">
-    <a href="https://f-droid.org/" class="btn btn-ghost"><span>F-Droid</span></a>
-    <a href="/" class="btn btn-ghost"><span>Back to BRO</span></a>
-  </div>
-</section>
-</main>
-
-<footer>
-  Built for BRO · <a href="/PRIVACY.md">Privacy</a> · <a href="/TERMS.md">Terms</a>
-</footer>
-
-<script>
-// Download buttons point at the new BRO repo's latest-release URLs, which
-// GitHub always resolves to the newest published release — no manifest or
-// cache-busting needed. The old blob-manifest script was removed when the
-// download target moved from Vercel Blob to GitHub Releases.
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
-  });
-}
-</script>
+  <p style="font-family: sans-serif; color: #888; text-align: center; margin-top: 40vh;">
+    Redirecting to the BRO download section…
+    <a href="/#download" style="color: #caf300;">Continue</a>
+  </p>
 </body>
 </html>

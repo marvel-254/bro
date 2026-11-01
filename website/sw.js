@@ -1,68 +1,27 @@
 /* eslint-disable no-undef */
-// Bump this whenever the shell or its caching behaviour changes. A new name
-// makes `activate` drop the old cache, so returning visitors stop seeing a
-// pinned copy of a page that has since been redeployed.
-const CACHE_NAME = 'bro-v5';
-const ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/download.html',
-  '/vapor.css'
-];
+// Cleanup service worker. The site used to be a PWA shell (cache "bro-v4"/
+// "bro-v5") that precached the old vapor landing pages. The site is now the
+// new BRO landing replica, which registers no service worker of its own —
+// but visitors who already have the old SW installed would keep getting
+// stale cached pages. This SW exists only to delete every old cache and
+// unregister itself. Bump the name if it ever needs to run again.
+const CACHE_NAME = 'bro-v6-cleanup';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys.filter((k) => k.startsWith('bro-')).map((k) => caches.delete(k))
+      );
+      await self.registration.unregister();
+      // Reload open pages so they drop the old shell immediately.
+      const clientList = await self.clients.matchAll({ type: 'window' });
+      clientList.forEach((client) => client.navigate(client.url));
+    })()
   );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (event) => {
-  const { request } = event;
-  if (request.method !== 'GET') return;
-
-  const url = new URL(request.url);
-  // Let the browser handle cross-origin requests (fonts, the APK blob, the
-  // release manifest) directly; only the same-origin shell is ours.
-  if (url.origin !== self.location.origin) return;
-
-  const acceptsHtml = (request.headers.get('accept') || '').includes('text/html');
-
-  // Network-first for documents: a deploy is visible on the next visit, and
-  // the precached copy is only a fallback when the network is unavailable.
-  // Cache-first here (the previous behaviour) pinned every page until the
-  // service worker itself changed.
-  if (request.mode === 'navigate' || acceptsHtml) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches
-            .open(CACHE_NAME)
-            .then((cache) => cache.put(request, copy))
-            .catch(() => {});
-          return response;
-        })
-        .catch(() =>
-          caches
-            .match(request)
-            .then((cached) => cached || caches.match('/download.html'))
-        )
-    );
-    return;
-  }
-
-  event.respondWith(caches.match(request).then((cached) => cached || fetch(request)));
 });
