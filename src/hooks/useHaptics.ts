@@ -1,4 +1,4 @@
-import { Platform } from "react-native";
+import { NativeModules, Platform } from "react-native";
 
 /**
  * Haptic feedback patterns for interactive elements.
@@ -61,7 +61,6 @@ function triggerIOS(pattern: HapticPattern): void {
     try {
       // iOS haptics via UIFeedbackGenerator
       // Using the native bridge through react-native's internal APIs
-      const { NativeModules } = await import("react-native");
       if (NativeModules?.Haptics) {
         NativeModules.Haptics.trigger(pattern);
       }
