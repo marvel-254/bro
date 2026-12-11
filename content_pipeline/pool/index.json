@@ -1,0 +1,41 @@
+{
+  "clips": [
+    {
+      "id": "syn_kenya_01",
+      "path": "/home/marvel/bro-content/content_pipeline/pool/syn_kenya_01.mp4",
+      "size_mb": 0.0,
+      "category": "kenya",
+      "text": "01"
+    },
+    {
+      "id": "syn_tech_01",
+      "path": "/home/marvel/bro-content/content_pipeline/pool/syn_tech_01.mp4",
+      "size_mb": 0.0,
+      "category": "tech",
+      "text": "01"
+    },
+    {
+      "id": "syn_server_01",
+      "path": "/home/marvel/bro-content/content_pipeline/pool/syn_server_01.mp4",
+      "size_mb": 0.0,
+      "category": "server",
+      "text": "01"
+    },
+    {
+      "id": "syn_tech_02",
+      "path": "/home/marvel/bro-content/content_pipeline/pool/syn_tech_02.mp4",
+      "size_mb": 0.0,
+      "category": "tech",
+      "text": "02"
+    },
+    {
+      "id": "syn_mobile_01",
+      "path": "/home/marvel/bro-content/content_pipeline/pool/syn_mobile_01.mp4",
+      "size_mb": 0.0,
+      "category": "mobile",
+      "text": "01"
+    }
+  ],
+  "total": 5,
+  "type": "synthetic"
+}

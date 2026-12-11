@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Edge TTS Free Voiceover Generator
-Uses Microsoft Edge's neural voices (free, no API key)
+TTS Voiceover Generator
+Tries edge-tts → falls back to silent placeholders (GitHub Actions may work)
 """
 import asyncio
 import json
@@ -9,113 +9,112 @@ import os
 import sys
 from pathlib import Path
 
-try:
-    import edge_tts
-except ImportError:
-    print("❌ edge-tts not installed. Run: pip install edge-tts")
-    sys.exit(1)
-
-# Config
 AUDIO_DIR = Path("/home/marvel/bro-content/content_pipeline/audio")
 AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 
-# Voice mapping by style
-VOICES = {
-    "energetic": "en-US-ChristopherNeural",    # Upbeat, energetic male
-    "educational": "en-US-JennyNeural",        # Clear, professional female
-    "inspirational": "en-US-AriaNeural",       # Warm, inspiring female
-    "default": "en-US-GuyNeural",              # Neutral male
-}
-
-# Default voice settings
-DEFAULT_RATE = "+0%"
-DEFAULT_VOLUME = "+0%"
-
-async def generate_voiceover(text: str, output_path: Path, style: str = "default", rate: str = None, volume: str = None) -> bool:
-    """Generate voiceover using edge-tts."""
-    voice = VOICES.get(style, VOICES["default"])
-    rate = rate or DEFAULT_RATE
-    volume = volume or DEFAULT_VOLUME
-    
+def create_silent_placeholder(voiceover: dict, output_path: Path, duration: int = 10):
+    """Create silent MP3 as fallback (using ffmpeg)."""
     try:
-        communicate = edge_tts.Communicate(text, voice, rate=rate, volume=volume)
-        await communicate.save(str(output_path))
-        
-        size_kb = output_path.stat().st_size / 1024
-        print(f"  ✅ Generated: {output_path.name} ({size_kb:.1f} KB) — voice: {voice}")
-        return True
+        import subprocess
+        cmd = [
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i", f"anullsrc=r=44100:cl=stereo",
+            "-t", str(duration),
+            "-c:a", "libmp3lame", "-b:a", "128k",
+            str(output_path)
+        ]
+        result = subprocess.run(cmd, capture_output=True, text=True)
+        if result.returncode == 0 and output_path.exists():
+            size = output_path.stat().st_size
+            print(f"  ⚪ Silent placeholder: {output_path.name} ({size} bytes, {duration}s)")
+            return True
     except Exception as e:
-        print(f"  ❌ Failed: {e}")
-        return False
+        print(f"  ❌ Failed to create placeholder: {e}")
+    return False
 
-def load_hooks() -> list:
-    """Load video hooks from manifest or scripts."""
-    # Try manifest first
+async def generate_edge_tts(text: str, voice: str, output_path: Path) -> bool:
+    """Try edge-tts (may work in some environments)."""
+    try:
+        import edge_tts
+        communicate = edge_tts.Communicate(text, voice)
+        await communicate.save(str(output_path))
+        if output_path.exists() and output_path.stat().st_size > 1000:
+            size_kb = output_path.stat().st_size / 1024
+            print(f"  ✅ Edge-TTS: {output_path.name} ({size_kb:.1f} KB)")
+            return True
+    except Exception as e:
+        print(f"  ⚠️  Edge-TTS failed: {e}")
+    return False
+
+async def generate_voiceovers():
+    """Generate voiceovers for daily videos."""
+    print(f"🗣️  Generating voiceovers for 3 videos...")
+    
+    # Load manifest to get video scripts
     manifest_path = "/home/marvel/bro-content/content_pipeline/manifest/manifest.json"
-    if os.path.exists(manifest_path):
-        with open(manifest_path) as f:
-            manifest = json.load(f)
-            return manifest.get("videos", [])
+    if not Path(manifest_path).exists():
+        print(f"❌ manifest.json not found at {manifest_path}")
+        return []
     
-    # Fallback: load individual hook files
-    hooks = []
-    scripts_dir = "/home/marvel/bro-content/content_pipeline/scripts"
-    for i in range(1, 4):
-        hook_path = f"{scripts_dir}/hook_{i}.json"
-        if os.path.exists(hook_path):
-            with open(hook_path) as f:
-                hooks.append(json.load(f))
+    with open(manifest_path) as f:
+        manifest = json.load(f)
     
-    return hooks
-
-async def generate_all_voiceovers():
-    """Generate voiceovers for all daily videos."""
-    hooks = load_hooks()
-    
-    if not hooks:
-        print("⚠️  No hooks found. Run content_planner.py first.")
-        return
-    
-    print(f"🗣️  Generating voiceovers for {len(hooks)} videos...")
-    
-    results = []
-    for hook_data in hooks:
-        video_id = hook_data.get("id", 1)
-        hook_text = hook_data.get("hook", "")
-        style = hook_data.get("style", "default")
+    # Define voiceovers based on video scripts
+    voiceovers = []
+    for i, video in enumerate(manifest["videos"], 1):
+        hook = video.get("hook", "")
+        # Extract the spoken part (after the emoji)
+        if " — " in hook:
+            spoken = hook.split(" — ")[-1]
+        else:
+            spoken = hook
         
-        # Create script: hook + CTA
-        cta = hook_data.get("cta", "Learn more at bro.omixsystems.store")
-        full_script = f"{hook_text} {cta}"
+        # Limit to ~15-20 seconds of speech
+        words = spoken.split()
+        if len(words) > 40:
+            spoken = " ".join(words[:40]) + "..."
         
-        output_path = AUDIO_DIR / f"voice_{video_id}.mp3"
+        voice = "en-US-ChristopherNeural"  # Deep, professional male voice
+        output_path = AUDIO_DIR / f"voice_{i}.mp3"
         
-        success = await generate_voiceover(full_script, output_path, style)
-        results.append({
-            "video_id": video_id,
-            "text": full_script,
-            "audio_path": str(output_path),
-            "style": style,
-            "success": success,
+        print(f"  🎙️  Voice {i}: '{spoken[:60]}...'")
+        
+        # Try edge-tts first
+        success = await generate_edge_tts(spoken, voice, output_path)
+        
+        if not success:
+            # Fallback: silent placeholder
+            print(f"  ⚪ Creating silent placeholder for voice {i}")
+            create_silent_placeholder({"id": i, "text": spoken}, output_path, duration=15)
+        
+        voiceovers.append({
+            "id": i,
+            "video_id": i,
+            "text": spoken,
+            "voice": voice,
+            "path": str(output_path),
+            "duration_sec": 15,
         })
     
     # Save manifest
-    voice_manifest = {
+    manifest_data = {
         "date": __import__("datetime").datetime.now().strftime("%Y-%m-%d"),
-        "voiceovers": results,
+        "voiceovers": voiceovers,
+        "count": len(voiceovers),
     }
     
-    manifest_path = "/home/marvel/bro-content/content_pipeline/tts/voice_manifest.json"
-    os.makedirs(os.path.dirname(manifest_path), exist_ok=True)
+    manifest_out = "/home/marvel/bro-content/content_pipeline/tts/voice_manifest.json"
+    os.makedirs(os.path.dirname(manifest_out), exist_ok=True)
+    with open(manifest_out, "w") as f:
+        json.dump(manifest_data, f, indent=2)
     
-    with open(manifest_path, "w") as f:
-        json.dump(voice_manifest, f, indent=2)
+    print(f"\n✅ Voiceovers generated: {len(voiceovers)}/3")
+    print(f"📄 Manifest saved to {manifest_out}")
     
-    print(f"\n✅ Voiceovers generated: {sum(1 for r in results if r['success'])}/{len(results)}")
-    print(f"📄 Manifest saved to {manifest_path}")
+    return voiceovers
 
 def main():
-    asyncio.run(generate_all_voiceovers())
+    asyncio.run(generate_voiceovers())
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11",
+  "clips": [
+    {
+      "id": "syn_server_01",
+      "category": "server",
+      "description": "01",
+      "tags": [
+        "server"
+      ],
+      "path": "/home/marvel/bro-content/content_pipeline/downloads/daily_1_syn_server_01.mp4",
+      "source": "local_pool"
+    },
+    {
+      "id": "syn_kenya_01",
+      "category": "kenya",
+      "description": "01",
+      "tags": [
+        "kenya"
+      ],
+      "path": "/home/marvel/bro-content/content_pipeline/downloads/daily_2_syn_kenya_01.mp4",
+      "source": "local_pool"
+    },
+    {
+      "id": "syn_tech_01",
+      "category": "tech",
+      "description": "01",
+      "tags": [
+        "tech"
+      ],
+      "path": "/home/marvel/bro-content/content_pipeline/downloads/daily_3_syn_tech_01.mp4",
+      "source": "local_pool"
+    }
+  ]
+}
