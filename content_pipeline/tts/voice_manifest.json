@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-11",
+  "voiceovers": [
+    {
+      "video_id": 1,
+      "text": "\ud83d\ude80 BRO just dropped a game-changing feature: download & share media Try it at bro.omixsystems.store",
+      "audio_path": "/home/marvel/bro-content/content_pipeline/audio/voice_1.mp3",
+      "style": "energetic",
+      "success": false
+    },
+    {
+      "video_id": 2,
+      "text": "\u26a1 BRO handles 100k+ messages with TypeScript See the stack: github.com/marvel-254/bro",
+      "audio_path": "/home/marvel/bro-content/content_pipeline/audio/voice_2.mp3",
+      "style": "educational",
+      "success": false
+    },
+    {
+      "video_id": 3,
+      "text": "\ud83c\uddf0\ud83c\uddea Built in Kericho, Kenya \u2014 serving millions across Africa Join us: bro.omixsystems.store",
+      "audio_path": "/home/marvel/bro-content/content_pipeline/audio/voice_3.mp3",
+      "style": "inspirational",
+      "success": false
+    }
+  ]
+}

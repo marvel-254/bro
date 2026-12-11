@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1,
+    "theme_id": "why-bro",
+    "title": "Why We Built BRO",
+    "angle": "No bloat. No contracts. No locked features. Just fast, affordable, secure messaging.",
+    "content": "No bloat. No contracts. No locked features. Just fast, affordable, secure messaging.\n\nBuilt in Kericho, Kenya \ud83c\uddf0\ud83c\uddea\nbro.omixsystems.store",
+    "hashtags": [
+      "#OmixSystems",
+      "#BRO",
+      "#KenyanTech",
+      "#BuildInAfrica",
+      "#Messaging"
+    ]
+  },
+  {
+    "id": 2,
+    "theme_id": "v18-update",
+    "title": "v1.8.0 Release Summary",
+    "angle": "50 issues closed. 17 major features. 7 database migrations. All tests passing. v1.8.0 is here.",
+    "content": "50 issues closed. 17 major features. 7 database migrations. All tests passing. v1.8.0 is here.\n\nBuilt in Kericho, Kenya \ud83c\uddf0\ud83c\uddea\nbro.omixsystems.store",
+    "hashtags": [
+      "#ReleaseNotes",
+      "#v1.8.0",
+      "#Android",
+      "#Flutter",
+      "#Supabase",
+      "#OpenSource"
+    ]
+  }
+]

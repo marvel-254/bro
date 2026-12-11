@@ -1,0 +1,10 @@
+{
+  "id": 2,
+  "theme_id": "tech-stack",
+  "title": "What Powers BRO",
+  "hook": "\u26a1 BRO handles 100k+ messages with TypeScript",
+  "cta": "See the stack: github.com/marvel-254/bro",
+  "duration_sec": 20,
+  "music_track": "cinematic-build.mp3",
+  "style": "educational"
+}
