@@ -15,4 +15,6 @@ web-build/
 android/app/*.apk
 android/app/build/
 coverage/
-.nyc_output/
+.nyc_output/content_pipeline/downloads/
+content_pipeline/rendered/
+content_pipeline/audio/
