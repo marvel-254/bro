@@ -9,3 +9,11 @@
 [2026-12-11 17:50:05] Auto-retry: Would re-run failed stages here
 [2026-12-11 17:50:26] HEALTHY: Pipeline completed successfully
 [2026-12-11 18:07:28] HEALTHY: Pipeline completed successfully
+[2026-12-11 18:12:35] ALERT: 🚨 PIPELINE ALERT
+  Video 2: failed on linkedin, tiktok
+  Video 3: failed on linkedin, tiktok
+[2026-12-11 18:13:25] HEALTHY: Pipeline completed successfully
+[2026-12-11 18:15:44] ALERT: 🚨 PIPELINE ALERT
+  Video 1: failed on drive, tiktok
+  (Videos [1, 2, 3]: content already posted - not a failure)
+[2026-12-11 18:36:18] HEALTHY: Pipeline completed successfully

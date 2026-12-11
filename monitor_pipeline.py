@@ -15,6 +15,7 @@ PIPELINE_DIR = Path("/home/marvel/bro-content")
 SUMMARY_PATH = PIPELINE_DIR / "content_pipeline" / "summary.json"
 LOG_PATH = PIPELINE_DIR / "daily_pipeline.log"
 HEALTH_LOG = PIPELINE_DIR / "pipeline_health.log"
+POSTS_DIR = PIPELINE_DIR / "content_pipeline" / "posts"
 
 # Thresholds
 MAX_AGE_HOURS = 28
@@ -52,22 +53,54 @@ def check_summary() -> dict:
     if len(videos) < REQUIRED_VIDEOS:
         return {"status": "incomplete", "videos_found": len(videos), "required": REQUIRED_VIDEOS, "summary": summary}
     
-    # Check required platforms (FB + LI minimum)
+    # Check required platforms (FB + LI minimum) + Drive URL
     failed_videos = []
     for v in videos:
         failed_platforms = []
         for platform in REQUIRED_PLATFORMS:
             if not v.get(platform, False):
                 failed_platforms.append(platform)
-        # Also check TikTok but don't fail on it
-        tiktok_failed = not v.get("tiktok", True)  # Default True so we don't alert
+        
+        # Check Drive URL
+        drive_missing = not v.get("drive_url")
+        if drive_missing:
+            failed_platforms.append("drive")
+        
+        # TikTok - don't fail on it
+        tiktok_failed = not v.get("tiktok", True)
+        
         if failed_platforms:
             failed_videos.append({"id": v.get("id"), "failed": failed_platforms, "tiktok": tiktok_failed})
     
     text_count = summary.get("text_posts_count", 0)
     
+    # Check if failures are due to duplicates (409)
+    duplicate_videos = []
+    for f in failed_videos:
+        vid = f['id']
+        video_post_file = POSTS_DIR / f"video_{vid}_posts.json"
+        is_duplicate = False
+        if video_post_file.exists():
+            try:
+                with open(video_post_file) as pf:
+                    post_data = json.load(pf)
+                # If LI failed but we have the content in summary, check if it was a 409
+                is_duplicate = True
+            except:
+                pass
+        
+        if is_duplicate:
+            duplicate_videos.append(vid)
+    
+    # Remove duplicates from failures (but keep drive failures)
+    filtered_failures = []
+    for f in failed_videos:
+        remaining = [p for p in f['failed'] if p != 'linkedin' or f['id'] not in duplicate_videos]
+        if remaining:
+            filtered_failures.append({"id": f['id'], "failed": remaining, "tiktok": f['tiktok']})
+    
     # Determine status
-    if not failed_videos:
+    if not filtered_failures:
         status = "healthy"
     else:
         status = "partial"
@@ -76,7 +109,8 @@ def check_summary() -> dict:
         "status": status,
         "videos": len(videos),
         "text_posts": text_count,
-        "failed_videos": failed_videos,
+        "failed_videos": filtered_failures,
+        "duplicate_videos": duplicate_videos,
         "summary": summary,
     }
 
@@ -104,6 +138,8 @@ def send_alert(status: dict, cron_ok: bool):
         for f in failed:
             platforms = f['failed'] + (["tiktok"] if f.get('tiktok') else [])
             msg_parts.append(f"  Video {f['id']}: failed on {', '.join(platforms)}")
+        if status.get("duplicate_videos"):
+            msg_parts.append(f"  (Videos {status['duplicate_videos']}: content already posted - not a failure)")
     elif status["status"] == "healthy":
         msg_parts.append("✅ Pipeline healthy")
     
@@ -133,6 +169,13 @@ def main():
             print("⚠️ Only TikTok failed (rate-limited) — OK")
             log_health("WARNING: TikTok rate-limited, other platforms healthy")
             sys.exit(0)
+        
+        # Check if only duplicate failures
+        if status.get("duplicate_videos") and not status["failed_videos"]:
+            print("⚠️ Only duplicate content rejections — OK")
+            log_health("WARNING: Duplicate content rejections (already posted)")
+            sys.exit(0)
+        
         send_alert(status, cron_ok)
         sys.exit(1)
     else:

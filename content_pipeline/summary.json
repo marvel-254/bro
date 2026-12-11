@@ -5,7 +5,7 @@
       "id": 1,
       "title": "New Feature Spotlight",
       "output_path": "/home/marvel/bro-content/content_pipeline/rendered/bro-daily-1.mp4",
-      "drive_url": "https://drive.google.com/file/d/1jOHLZShddwUhD-NlbTaplkIH7rcjCzo-/view",
+      "drive_url": "https://drive.google.com/file/d/1juCTK2hbEhC82bn0dWtv_rm-HWhTCsOL/view",
       "facebook": true,
       "tiktok": false,
       "linkedin": true,
@@ -15,20 +15,20 @@
       "id": 2,
       "title": "What Powers BRO",
       "output_path": "/home/marvel/bro-content/content_pipeline/rendered/bro-daily-2.mp4",
-      "drive_url": "https://drive.google.com/file/d/1JwhHyeLX3Uo8yejHEK2MjVfElGXTD_Oj/view",
+      "drive_url": "https://drive.google.com/file/d/1gs38zO1ruHVo-eUJn_0IsJI73TXMe1Ml/view",
       "facebook": true,
       "tiktok": false,
-      "linkedin": true,
+      "linkedin": false,
       "youtube": false
     },
     {
       "id": 3,
       "title": "Built In Kenya",
       "output_path": "/home/marvel/bro-content/content_pipeline/rendered/bro-daily-3.mp4",
-      "drive_url": "https://drive.google.com/file/d/1KUdkT7fGTIsCQwsdEV_xcv6WesUL4EQS/view",
+      "drive_url": "https://drive.google.com/file/d/10YHxR-PzF58KM2XqhIRFAvqEDQABE3ih/view",
       "facebook": true,
       "tiktok": false,
-      "linkedin": true,
+      "linkedin": false,
       "youtube": false
     }
   ],
