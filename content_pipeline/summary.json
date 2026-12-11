@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "videos": [
+    {
+      "id": 1,
+      "title": "New Feature Spotlight",
+      "output_path": "/home/marvel/bro-content/content_pipeline/rendered/bro-daily-1.mp4",
+      "facebook": true,
+      "tiktok": true,
+      "linkedin": true
+    },
+    {
+      "id": 2,
+      "title": "What Powers BRO",
+      "output_path": "/home/marvel/bro-content/content_pipeline/rendered/bro-daily-2.mp4",
+      "facebook": true,
+      "tiktok": true,
+      "linkedin": true
+    },
+    {
+      "id": 3,
+      "title": "Built In Kenya",
+      "output_path": "/home/marvel/bro-content/content_pipeline/rendered/bro-daily-3.mp4",
+      "facebook": true,
+      "tiktok": true,
+      "linkedin": true
+    }
+  ],
+  "text_posts_count": 2
+}
