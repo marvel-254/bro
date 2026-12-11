@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 # Config
-PIPELINE_DIR = Path("/home/marvel/bro-content")
+PIPELINE_DIR = Path("/home/marvel/helios")
 SUMMARY_PATH = PIPELINE_DIR / "content_pipeline" / "summary.json"
 LOG_PATH = PIPELINE_DIR / "daily_pipeline.log"
 HEALTH_LOG = PIPELINE_DIR / "pipeline_health.log"

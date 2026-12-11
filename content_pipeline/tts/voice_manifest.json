@@ -6,7 +6,7 @@
       "video_id": 1,
       "text": "\ud83d\ude80 BRO just dropped a game-changing feature: download & share media",
       "voice": "en-US-ChristopherNeural",
-      "path": "/home/marvel/bro-content/content_pipeline/audio/voice_1.mp3",
+      "path": "/home/marvel/helios/content_pipeline/audio/voice_1.mp3",
       "duration_sec": 15
     },
     {
@@ -14,7 +14,7 @@
       "video_id": 2,
       "text": "\u26a1 BRO handles 100k+ messages with TypeScript",
       "voice": "en-US-ChristopherNeural",
-      "path": "/home/marvel/bro-content/content_pipeline/audio/voice_2.mp3",
+      "path": "/home/marvel/helios/content_pipeline/audio/voice_2.mp3",
       "duration_sec": 15
     },
     {
@@ -22,7 +22,7 @@
       "video_id": 3,
       "text": "serving millions across Africa",
       "voice": "en-US-ChristopherNeural",
-      "path": "/home/marvel/bro-content/content_pipeline/audio/voice_3.mp3",
+      "path": "/home/marvel/helios/content_pipeline/audio/voice_3.mp3",
       "duration_sec": 15
     }
   ],

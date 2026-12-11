@@ -9,7 +9,7 @@ import os
 import sys
 from pathlib import Path
 
-AUDIO_DIR = Path("/home/marvel/bro-content/content_pipeline/audio")
+AUDIO_DIR = Path("/home/marvel/helios/content_pipeline/audio")
 AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 
 def create_silent_placeholder(voiceover: dict, output_path: Path, duration: int = 10):
@@ -51,7 +51,7 @@ async def generate_voiceovers():
     print(f"🗣️  Generating voiceovers for 3 videos...")
     
     # Load manifest to get video scripts
-    manifest_path = "/home/marvel/bro-content/content_pipeline/manifest/manifest.json"
+    manifest_path = "/home/marvel/helios/content_pipeline/manifest/manifest.json"
     if not Path(manifest_path).exists():
         print(f"❌ manifest.json not found at {manifest_path}")
         return []
@@ -103,7 +103,7 @@ async def generate_voiceovers():
         "count": len(voiceovers),
     }
     
-    manifest_out = "/home/marvel/bro-content/content_pipeline/tts/voice_manifest.json"
+    manifest_out = "/home/marvel/helios/content_pipeline/tts/voice_manifest.json"
     os.makedirs(os.path.dirname(manifest_out), exist_ok=True)
     with open(manifest_out, "w") as f:
         json.dump(manifest_data, f, indent=2)

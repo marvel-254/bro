@@ -9,8 +9,8 @@ import random
 import sys
 from pathlib import Path
 
-POOL_DIR = Path("/home/marvel/bro-content/content_pipeline/pool")
-DOWNLOAD_DIR = Path("/home/marvel/bro-content/content_pipeline/downloads")
+POOL_DIR = Path("/home/marvel/helios/content_pipeline/pool")
+DOWNLOAD_DIR = Path("/home/marvel/helios/content_pipeline/downloads")
 DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 def load_pool():
@@ -66,7 +66,7 @@ def pick_daily_clips(num_clips: int = 8) -> list:
         print(f"  📹 Clip {i+1}: {clip['id']} ({clip['category']})")
     
     # Save manifest
-    manifest_path = "/home/marvel/bro-content/content_pipeline/pexels/pexels_manifest.json"
+    manifest_path = "/home/marvel/helios/content_pipeline/pexels/pexels_manifest.json"
     os.makedirs(os.path.dirname(manifest_path), exist_ok=True)
     with open(manifest_path, "w") as f:
         json.dump(daily_manifest, f, indent=2)

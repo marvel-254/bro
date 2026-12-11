@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 
 # Config
-REPO_ROOT = Path("/home/marvel/bro-content")
+REPO_ROOT = Path("/home/marvel/helios")
 MANIFEST_DIR = REPO_ROOT / "content_pipeline" / "manifest"
 SCRIPTS_DIR = REPO_ROOT / "content_pipeline" / "scripts"
 MANIFEST_DIR.mkdir(parents=True, exist_ok=True)

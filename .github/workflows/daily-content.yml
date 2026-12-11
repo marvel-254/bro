@@ -1,4 +1,4 @@
-name: Daily Content Generator
+name: Project Helios — Daily Content Generator
 on:
   schedule:
     - cron: '0 2 * * *'  # 05:00 EAT (02:00 UTC)
@@ -31,46 +31,36 @@ jobs:
         run: |
           date_str=$(date +'%Y-%m-%d')
           echo "GENERATION_DATE=$date_str" >> $GITHUB_OUTPUT
-          
-          cd /home/runner/work/bro/bro
           python3 content_pipeline/scripts/content_planner.py
 
-      - name: (Optional) Fetch Pexels B-roll
-        if: env.PEXELS_API_KEY != ''
-        env:
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      - name: Fetch stock clips (local pool)
         run: |
-          cd /home/runner/work/bro/bro
           python3 content_pipeline/scripts/pexels_fetcher.py 8
 
-      - name: (Optional) Generate TTS voiceovers
-        if: true  # Always run if edge-tts installed
+      - name: Generate TTS voiceovers
         run: |
-          cd /home/runner/work/bro/bro
           python3 content_pipeline/scripts/edge_tts_voice.py
 
-      - name: (Optional) Generate Kling AI clips
+      - name: Generate AI clips (Kling/fal.ai)
         if: env.KLING_API_KEY != '' || env.FAL_API_KEY != ''
         env:
           KLING_API_KEY: ${{ secrets.KLING_API_KEY }}
           FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
         run: |
-          cd /home/runner/work/bro/bro
           python3 content_pipeline/scripts/kling_free.py 2
 
       - name: Save all manifests
         uses: actions/upload-artifact@v4
         with:
-          name: daily-manifest
+          name: helios-manifest
           path: |
             content_pipeline/manifest/manifest.json
             content_pipeline/tts/voice_manifest.json
             content_pipeline/pexels/pexels_manifest.json
             content_pipeline/kling/kling_manifest.json
 
-  # --- Phase 2: Local Rendering (runs on your machine via self-hosted runner) ---
   render-videos:
-    runs-on: ubuntu-latest  # TODO: change to self-hosted-runner for actual rendering
+    runs-on: ubuntu-latest  # TODO: change to self-hosted for GPU rendering
     needs: generate-assets
     timeout-minutes: 360
     steps:
@@ -80,7 +70,7 @@ jobs:
       - name: Download manifests
         uses: actions/download-artifact@v4
         with:
-          name: daily-manifest
+          name: helios-manifest
           path: content_pipeline/
 
       - name: Show manifest summary
@@ -89,18 +79,13 @@ jobs:
           cat content_pipeline/manifest/manifest.json | python3 -m json.tool | head -50
           echo -e "\n=== voice_manifest.json ==="
           cat content_pipeline/tts/voice_manifest.json | python3 -m json.tool | head -30
-          echo -e "\n=== pexels_manifest.json ==="
-          cat content_pipeline/pexels/pexels_manifest.json | python3 -m json.tool | head -30
-          echo -e "\n=== kling_manifest.json ==="
-          cat content_pipeline/kling/kling_manifest.json | python3 -m json.tool | head -30
 
-      - name: (Placeholder) Local render & post
+      - name: Local render & post (placeholder)
         run: |
           echo "⚠️  This job runs on GitHub-hosted runner (no GPU, time-limited)."
           echo "   For actual 4K rendering, switch to self-hosted runner:"
           echo "   runs-on: self-hosted"
           echo ""
           echo "   On your machine:"
-          echo "   cd /home/marvel/bro-content"
+          echo "   cd ~/helios"
           echo "   python3 content_pipeline/local_renderer.py"
-

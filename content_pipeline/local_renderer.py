@@ -15,9 +15,9 @@ from pathlib import Path
 
 # ── Config ──────────────────────────────────────────────────────
 COMPOSIO = "/home/marvel/.local/bin/composio"
-WORKDIR = "/home/marvel/althea_bots"  # Composio only accepts files here
+WORKDIR = "/home/marvel/helios"  # Composio only accepts files here
 BRO_PROMO_DIR = Path("/home/marvel/bro-promo")
-CONTENT_ROOT = Path("/home/marvel/bro-content")
+CONTENT_ROOT = Path("/home/marvel/helios")
 READER_ROOT = CONTENT_ROOT / "content_pipeline"
 
 # Platform account IDs

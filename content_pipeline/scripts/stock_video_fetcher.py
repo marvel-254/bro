@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 # Config
-DOWNLOAD_DIR = Path("/home/marvel/bro-content/content_pipeline/downloads")
+DOWNLOAD_DIR = Path("/home/marvel/helios/content_pipeline/downloads")
 DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 # Search queries for BRO-relevant B-roll
@@ -144,7 +144,7 @@ def main():
         "count": len(clips),
     }
     
-    manifest_path = "/home/marvel/bro-content/content_pipeline/pexels/pexels_manifest.json"
+    manifest_path = "/home/marvel/helios/content_pipeline/pexels/pexels_manifest.json"
     os.makedirs(os.path.dirname(manifest_path), exist_ok=True)
     
     with open(manifest_path, "w") as f:

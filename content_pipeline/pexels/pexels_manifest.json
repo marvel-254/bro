@@ -8,7 +8,7 @@
       "tags": [
         "server"
       ],
-      "path": "/home/marvel/bro-content/content_pipeline/downloads/daily_1_syn_server_01.mp4",
+      "path": "/home/marvel/helios/content_pipeline/downloads/daily_1_syn_server_01.mp4",
       "source": "local_pool"
     },
     {
@@ -18,7 +18,7 @@
       "tags": [
         "kenya"
       ],
-      "path": "/home/marvel/bro-content/content_pipeline/downloads/daily_2_syn_kenya_01.mp4",
+      "path": "/home/marvel/helios/content_pipeline/downloads/daily_2_syn_kenya_01.mp4",
       "source": "local_pool"
     },
     {
@@ -28,7 +28,7 @@
       "tags": [
         "tech"
       ],
-      "path": "/home/marvel/bro-content/content_pipeline/downloads/daily_3_syn_tech_01.mp4",
+      "path": "/home/marvel/helios/content_pipeline/downloads/daily_3_syn_tech_01.mp4",
       "source": "local_pool"
     }
   ]

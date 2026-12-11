@@ -8,7 +8,7 @@ import os
 import subprocess
 from pathlib import Path
 
-POOL_DIR = Path("/home/marvel/bro-content/content_pipeline/pool")
+POOL_DIR = Path("/home/marvel/helios/content_pipeline/pool")
 POOL_DIR.mkdir(parents=True, exist_ok=True)
 
 # Synth clip templates (1 second each, expandable)
