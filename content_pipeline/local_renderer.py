@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Local Video Renderer for BRO Daily Content
-Uses FFmpeg for stitching + Composio for posting
+Uses FFmpeg for stitching + Composio for posting with retry logic
 Posts to: FB/TikTok/LinkedIn/YouTube
 Auto-deletes local files
 """
@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 # ── Config ──────────────────────────────────────────────────────
@@ -25,6 +26,10 @@ TIKTOK_ACCOUNT = "6a202b762b2567671ab07d1b"
 LI_AUTHOR = "urn:li:person:CPUGFieEfB"
 DRIVE_FOLDER = "1NjYuFn09__drlI3JpsoQivXS3FrZ3bx6"
 
+# Retry config
+MAX_RETRIES = 3
+RETRY_DELAY = 10  # seconds
+
 # Paths
 MANIFEST_PATH = READER_ROOT / "manifest" / "manifest.json"
 TTS_MANIFEST_PATH = READER_ROOT / "tts" / "voice_manifest.json"
@@ -32,21 +37,32 @@ PEXELS_MANIFEST_PATH = READER_ROOT / "pexels" / "pexels_manifest.json"
 KLING_MANIFEST_PATH = READER_ROOT / "kling" / "kling_manifest.json"
 MUSIC_DIR = BRO_PROMO_DIR / "public" / "music" / "tracks"
 
-# ── Composio helper ─────────────────────────────────────────────
-def run_composio(tool_name: str, data: dict) -> dict:
-    """Run a Composio CLI command. Payload + files must live in WORKDIR."""
+# ── Composio helper with retry ──────────────────────────────────
+def run_composio(tool_name: str, data: dict, retries: int = MAX_RETRIES) -> dict:
+    """Run a Composio CLI command with retry logic."""
     os.makedirs(WORKDIR, exist_ok=True)
     json_file = os.path.join(WORKDIR, "composio_payload.json")
     with open(json_file, "w") as f:
         json.dump(data, f)
     
     cmd = f'{COMPOSIO} execute "{tool_name}" -d @composio_payload.json 2>&1'
-    result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=150, cwd=WORKDIR)
-    output = result.stdout + result.stderr
-    try:
-        return json.loads(output)
-    except json.JSONDecodeError:
-        return {"raw": output, "successful": False}
+    
+    for attempt in range(1, retries + 1):
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=150, cwd=WORKDIR)
+        output = result.stdout + result.stderr
+        try:
+            parsed = json.loads(output)
+            if parsed.get("successful"):
+                return parsed
+            else:
+                print(f"  ⚠️  Attempt {attempt}/{retries} failed: {parsed.get('error', parsed.get('raw', 'unknown'))[:100]}")
+        except json.JSONDecodeError:
+            print(f"  ⚠️  Attempt {attempt}/{retries} - non-JSON output: {output[:100]}")
+        
+        if attempt < retries:
+            time.sleep(RETRY_DELAY)
+    
+    return {"successful": False, "raw": output}
 
 # ── Asset loading ───────────────────────────────────────────────
 def load_manifests():
@@ -111,7 +127,7 @@ def upload_to_drive(file_path: str) -> str:
     print(f"❌ Drive upload failed: {result}")
     return None
 
-# ── Platform posting ────────────────────────────────────────────
+# ── Platform posting with retry ─────────────────────────────────
 def post_to_facebook(content: str, video_url: str = None) -> bool:
     data = {
         "name": "posts_create_post",
@@ -287,12 +303,12 @@ def run_daily_render():
         # Build content
         content = f"BRO {video['title']}\n\n{hook}\n\n🇰🇪 Built in Kericho, Kenya\nbro.omixsystems.store"
         
-        # Post to platforms
+        # Post to platforms (with retry built into run_composio)
         fb_ok = post_to_facebook(content, drive_url) if drive_url else post_to_facebook(content)
         tt_ok = post_to_tiktok(content, drive_url) if drive_url else post_to_tiktok(content)
         li_ok = post_to_linkedin(content)
         
-        # YouTube (needs file)
+        # YouTube
         yt_ok = False
         if output_path.exists():
             yt_ok = post_to_youtube(f"BRO: {video['title']}", str(output_path), content)

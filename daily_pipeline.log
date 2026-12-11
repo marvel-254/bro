@@ -1,0 +1,94 @@
+=== 2026-12-11 15:58:48 Daily Content Run ===
+✅ Plan saved to /home/marvel/bro-content/content_pipeline/manifest/manifest.json
+✅ Hooks saved to /home/marvel/bro-content/content_pipeline/scripts/hook_*.json
+✅ Text posts saved to /home/marvel/bro-content/content_pipeline/scripts/text_posts.json
+
+=== DAILY CONTENT PLAN ===
+Date: 2026-12-11 (EAT)
+
+📹 VIDEOS (3):
+  1. New Feature Spotlight (15s)
+     Hook: 🚀 BRO just dropped a game-changing feature: download & share media...
+     Music: upbeat-synth.mp3
+  2. What Powers BRO (20s)
+     Hook: ⚡ BRO handles 100k+ messages with TypeScript...
+     Music: cinematic-build.mp3
+  3. Built In Kenya (25s)
+     Hook: 🇰🇪 Built in Kericho, Kenya — serving millions across Africa...
+     Music: deep-drone.mp3
+
+📝 TEXT POSTS (2):
+  1. Why We Built BRO
+     No bloat. No contracts. No locked features. Just fast, affordable, secure messag...
+  2. v1.8.0 Release Summary
+     50 issues closed. 17 major features. 7 database migrations. All tests passing. v...
+  📹 Clip 1: syn_server_01 (server)
+  📹 Clip 2: syn_kenya_01 (kenya)
+  📹 Clip 3: syn_tech_01 (tech)
+
+✅ Selected 3 clips for today
+📄 Manifest: /home/marvel/bro-content/content_pipeline/pexels/pexels_manifest.json
+🗣️  Generating voiceovers for 3 videos...
+  🎙️  Voice 1: '🚀 BRO just dropped a game-changing feature: download & share...'
+  ⚠️  Edge-TTS failed: 403, message='Invalid response status', url='wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId=401c6a8616b3496bb2f6cb8ec21753cf&Sec-MS-GEC=DD141ABD06535403B28CA39539F7D7996F235AB87616230453AA2B34F84D2ABB&Sec-MS-GEC-Version=1-143.0.3650.75'
+  ⚪ Creating silent placeholder for voice 1
+  ⚪ Silent placeholder: voice_1.mp3 (241206 bytes, 15s)
+  🎙️  Voice 2: '⚡ BRO handles 100k+ messages with TypeScript...'
+  ⚠️  Edge-TTS failed: 403, message='Invalid response status', url='wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId=6178cecd736543b99c7955b2c650a934&Sec-MS-GEC=DD141ABD06535403B28CA39539F7D7996F235AB87616230453AA2B34F84D2ABB&Sec-MS-GEC-Version=1-143.0.3650.75'
+  ⚪ Creating silent placeholder for voice 2
+  ⚪ Silent placeholder: voice_2.mp3 (241206 bytes, 15s)
+  🎙️  Voice 3: 'serving millions across Africa...'
+  ⚠️  Edge-TTS failed: 403, message='Invalid response status', url='wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId=5f81c39f4f7449c0b5b59d8235a11540&Sec-MS-GEC=DD141ABD06535403B28CA39539F7D7996F235AB87616230453AA2B34F84D2ABB&Sec-MS-GEC-Version=1-143.0.3650.75'
+  ⚪ Creating silent placeholder for voice 3
+  ⚪ Silent placeholder: voice_3.mp3 (241206 bytes, 15s)
+
+✅ Voiceovers generated: 3/3
+📄 Manifest saved to /home/marvel/bro-content/content_pipeline/tts/voice_manifest.json
+=== 2026-12-11 16:05:00 Daily Content Run ===
+✅ Plan saved to /home/marvel/bro-content/content_pipeline/manifest/manifest.json
+✅ Hooks saved to /home/marvel/bro-content/content_pipeline/scripts/hook_*.json
+✅ Text posts saved to /home/marvel/bro-content/content_pipeline/scripts/text_posts.json
+
+=== DAILY CONTENT PLAN ===
+Date: 2026-12-11 (EAT)
+
+📹 VIDEOS (3):
+  1. New Feature Spotlight (15s)
+     Hook: 🚀 BRO just dropped a game-changing feature: download & share media...
+     Music: upbeat-synth.mp3
+  2. What Powers BRO (20s)
+     Hook: ⚡ BRO handles 100k+ messages with TypeScript...
+     Music: cinematic-build.mp3
+  3. Built In Kenya (25s)
+     Hook: 🇰🇪 Built in Kericho, Kenya — serving millions across Africa...
+     Music: deep-drone.mp3
+
+📝 TEXT POSTS (2):
+  1. Why We Built BRO
+     No bloat. No contracts. No locked features. Just fast, affordable, secure messag...
+  2. v1.8.0 Release Summary
+     50 issues closed. 17 major features. 7 database migrations. All tests passing. v...
+  📹 Clip 1: syn_server_01 (server)
+  📹 Clip 2: syn_kenya_01 (kenya)
+  📹 Clip 3: syn_tech_01 (tech)
+
+✅ Selected 3 clips for today
+📄 Manifest: /home/marvel/bro-content/content_pipeline/pexels/pexels_manifest.json
+🗣️  Generating voiceovers for 3 videos...
+  🎙️  Voice 1: '🚀 BRO just dropped a game-changing feature: download & share...'
+  ⚠️  Edge-TTS failed: 403, message='Invalid response status', url='wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId=8edac2a451f74bb7885b08b060e45600&Sec-MS-GEC=072E86FA8F1E8CE16B9B86275FAC6E546DB3B65AE9C1A31F2EF0898031D71679&Sec-MS-GEC-Version=1-143.0.3650.75'
+  ⚪ Creating silent placeholder for voice 1
+  ⚪ Silent placeholder: voice_1.mp3 (241206 bytes, 15s)
+  🎙️  Voice 2: '⚡ BRO handles 100k+ messages with TypeScript...'
+  ⚠️  Edge-TTS failed: 403, message='Invalid response status', url='wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId=8f3945182081419d9c772ee6e4869376&Sec-MS-GEC=072E86FA8F1E8CE16B9B86275FAC6E546DB3B65AE9C1A31F2EF0898031D71679&Sec-MS-GEC-Version=1-143.0.3650.75'
+  ⚪ Creating silent placeholder for voice 2
+  ⚪ Silent placeholder: voice_2.mp3 (241206 bytes, 15s)
+  🎙️  Voice 3: 'serving millions across Africa...'
+  ⚠️  Edge-TTS failed: 403, message='Invalid response status', url='wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId=7725aa997d6a4fe684ac7851a1cfc3ce&Sec-MS-GEC=072E86FA8F1E8CE16B9B86275FAC6E546DB3B65AE9C1A31F2EF0898031D71679&Sec-MS-GEC-Version=1-143.0.3650.75'
+  ⚪ Creating silent placeholder for voice 3
+  ⚪ Silent placeholder: voice_3.mp3 (241206 bytes, 15s)
+
+✅ Voiceovers generated: 3/3
+📄 Manifest saved to /home/marvel/bro-content/content_pipeline/tts/voice_manifest.json
+=== 2026-12-11 17:50:26 Daily Content Run ===
+=== Run complete ===

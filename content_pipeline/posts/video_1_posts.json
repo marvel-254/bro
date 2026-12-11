@@ -2,9 +2,9 @@
   "id": 1,
   "title": "New Feature Spotlight",
   "output_path": "/home/marvel/bro-content/content_pipeline/rendered/bro-daily-1.mp4",
-  "drive_url": "https://drive.google.com/file/d/1X6PKK4Mmbhn-tbT6FBJ4bykLDMfDNdNF/view",
+  "drive_url": null,
   "facebook": true,
-  "tiktok": true,
-  "linkedin": false,
+  "tiktok": false,
+  "linkedin": true,
   "youtube": false
 }
