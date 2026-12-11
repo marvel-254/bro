@@ -5,25 +5,31 @@
       "id": 1,
       "title": "New Feature Spotlight",
       "output_path": "/home/marvel/bro-content/content_pipeline/rendered/bro-daily-1.mp4",
+      "drive_url": "https://drive.google.com/file/d/1d0aMpt6VKEM0gJcYfuDGhlu_pTUauWB7/view",
       "facebook": true,
       "tiktok": true,
-      "linkedin": true
+      "linkedin": true,
+      "youtube": false
     },
     {
       "id": 2,
       "title": "What Powers BRO",
       "output_path": "/home/marvel/bro-content/content_pipeline/rendered/bro-daily-2.mp4",
+      "drive_url": "https://drive.google.com/file/d/14rgro24q2J_MeY3QTAyM9zhYstyAlnMs/view",
       "facebook": true,
       "tiktok": true,
-      "linkedin": true
+      "linkedin": true,
+      "youtube": false
     },
     {
       "id": 3,
       "title": "Built In Kenya",
       "output_path": "/home/marvel/bro-content/content_pipeline/rendered/bro-daily-3.mp4",
+      "drive_url": "https://drive.google.com/file/d/1u80C1YKu8qCMzIbqmeTc8WAQCoK5Sgvn/view",
       "facebook": true,
       "tiktok": true,
-      "linkedin": true
+      "linkedin": true,
+      "youtube": false
     }
   ],
   "text_posts_count": 2

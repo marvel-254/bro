@@ -2,7 +2,9 @@
   "id": 2,
   "title": "What Powers BRO",
   "output_path": "/home/marvel/bro-content/content_pipeline/rendered/bro-daily-2.mp4",
+  "drive_url": "https://drive.google.com/file/d/14rgro24q2J_MeY3QTAyM9zhYstyAlnMs/view",
   "facebook": true,
   "tiktok": true,
-  "linkedin": true
+  "linkedin": true,
+  "youtube": false
 }
